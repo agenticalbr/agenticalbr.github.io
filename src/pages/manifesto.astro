@@ -1,20 +1,24 @@
 ---
 import Base from '../layouts/Base.astro';
 import Glifo from '../components/Glifo.astro';
+import Paisagem from '../components/Paisagem.astro';
 import CTAFinal from '../components/CTAFinal.astro';
 import { produtos } from '../data/produtos';
 ---
 <Base titulo="Manifesto ∀" descricao="O que é cultura agêntica, como pessoas e agentes trabalham juntos e por que a Agentical acredita em IA para todas as empresas.">
-  <section class="container-site pt-36 pb-16 sm:pt-44">
-    <p class="eyebrow">Sobre a Agentical</p>
-    <h1 class="mt-5 flex flex-wrap items-center gap-x-5 text-5xl text-white sm:text-7xl">
-      Manifesto <Glifo tipo="V" class="h-[0.7em] w-auto text-ciano" />
-    </h1>
-    <p class="mt-6 max-w-2xl text-lg text-lavanda/80">
-      Na matemática, ∀ quer dizer "para todo". No nosso nome, é o último A, de ponta-cabeça. Este texto explica por quê.
-    </p>
+  <!-- Constelação: as estrelas se ligam e formam o ∀ -->
+  <section class="relative isolate min-h-[88svh] overflow-hidden">
+    <Paisagem cena="constelacao" />
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-noite" aria-hidden="true"></div>
+    <div class="container-site relative pt-36 pb-16 sm:pt-44">
+      <h1 class="flex flex-wrap items-center gap-x-5 text-5xl text-white sm:text-7xl">
+        Manifesto <Glifo tipo="V" class="h-[0.7em] w-auto text-ciano" />
+      </h1>
+      <p class="mt-6 max-w-md text-lg text-lavanda/85">
+        Na matemática, ∀ quer dizer "para todo". No nosso nome, é o último A, de ponta-cabeça. Este texto explica por quê.
+      </p>
+    </div>
   </section>
-
 
   <article class="bg-white text-marinho">
     <div class="container-site prose prose-lg max-w-3xl py-20 prose-headings:font-display prose-headings:font-medium prose-headings:text-marinho prose-p:text-marinho/85 prose-a:text-marinho prose-strong:text-marinho">

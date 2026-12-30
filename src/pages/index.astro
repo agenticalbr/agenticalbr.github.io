@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import ParticleField from '../components/ParticleField.astro';
+import Paisagem from '../components/Paisagem.astro';
 import Glifo from '../components/Glifo.astro';
 import CTAFinal from '../components/CTAFinal.astro';
 import { AGENDA_URL } from '../consts';
@@ -26,87 +27,123 @@ const passos = [
   { n: '04', t: 'Evolução contínua', d: 'Acompanhamos todo mês. Cada agente novo amplia o que a empresa consegue fazer.' },
 ];
 
+// Atividade ilustrativa dos agentes no hero (exemplo, não são dados reais)
+const feed = [
+  { agente: 'Attendants', acao: 'Respondeu a Carla no WhatsApp e marcou o test-drive para sábado, 10h.', hora: '09:42' },
+  { agente: 'Dashboards', acao: 'Juntou o ERP antigo e o novo. A curva de vendas segue sem quebra.', hora: '09:44' },
+  { agente: 'Media', acao: 'Preparou o post do lote que chegou ao estoque. Aguardando sua aprovação.', hora: '09:47' },
+  { agente: 'Websites', acao: 'Trocou o banner da home. Prévia pronta para revisar.', hora: '09:51' },
+];
+
 const fmt = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' });
 ---
 <Base>
-  <!-- 1. Hero -->
-  <section class="relative isolate flex min-h-[92svh] items-center overflow-hidden">
+  <!-- 1. Hero: a operação acontecendo -->
+  <section class="hero relative isolate overflow-hidden">
     <ParticleField />
-    <div class="pointer-events-none absolute inset-0 -z-0 bg-gradient-to-b from-marinho/0 via-marinho/0 to-marinho"></div>
-    <div class="container-site relative pt-28 pb-20">
-      <h1 class="max-w-4xl text-[2.6rem] leading-[1.05] text-white sm:text-6xl lg:text-7xl">
-        Sua empresa já usa IA.<br />
-        <span class="text-ciano">Agora falta a cultura.</span>
-      </h1>
-      <p class="mt-8 max-w-2xl text-lg leading-relaxed text-lavanda/85 sm:text-xl">
-        Cultura agêntica é quando agentes de IA trabalham junto com a sua equipe, ligados aos seus sistemas, aos seus dados e à rotina do negócio. A Agentical constrói isso sob medida para a sua empresa.
-      </p>
-      <div class="mt-10 flex flex-wrap gap-3">
-        <a href={AGENDA_URL} class="btn-primario">Agendar conversa</a>
-        <a href="/manifesto" class="btn-secundario">Leia o manifesto</a>
-      </div>
-    </div>
-  </section>
+    <div class="hero-brilho pointer-events-none absolute inset-0 -z-0" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-marinho" aria-hidden="true"></div>
 
-  <!-- 2. A vs ∀ -->
-  <section class="relative">
-    <div class="container-site py-24">
-      <div class="max-w-3xl">
-        <p class="eyebrow">A vs ∀</p>
-        <h2 class="mt-4 text-3xl text-white sm:text-5xl">Usar IA não é o mesmo que ter cultura agêntica.</h2>
+    <div class="container-site relative grid min-h-[100svh] items-center gap-14 pt-28 pb-20 lg:grid-cols-[1.15fr_1fr]">
+      <div>
+        <h1 class="hero-titulo text-[2.7rem] leading-[1.02] text-white sm:text-6xl lg:text-[5.2rem]">
+          <span class="linha block">Sua empresa</span>
+          <span class="linha block">já usa IA.</span>
+          <span class="linha block text-ciano">Agora falta</span>
+          <span class="linha block text-ciano">a cultura.</span>
+        </h1>
+        <p class="hero-texto mt-8 max-w-xl text-lg leading-relaxed text-lavanda/85">
+          Cultura agêntica é quando agentes de IA trabalham junto com a sua equipe, ligados aos seus sistemas, aos seus dados e à rotina do negócio. A Agentical constrói isso sob medida para a sua empresa.
+        </p>
+        <div class="hero-acoes mt-10 flex flex-wrap gap-3">
+          <a href={AGENDA_URL} class="btn-primario">Agendar conversa</a>
+          <a href="/manifesto" class="btn-secundario">Ler o manifesto</a>
+        </div>
       </div>
 
-      <div class="mt-14 overflow-hidden rounded-2xl border border-lavanda/10">
-        <div class="grid grid-cols-2 bg-noite">
-          <div class="flex items-center gap-3 p-5 sm:p-7">
-            <Glifo tipo="A" class="h-6 w-auto text-lavanda/60" />
-            <span class="font-display text-lg text-lavanda/70 sm:text-xl">Usar IA</span>
-          </div>
-          <div class="flex items-center gap-3 border-l border-lavanda/10 p-5 sm:p-7">
-            <Glifo tipo="V" class="h-6 w-auto text-ciano" />
-            <span class="font-display text-lg text-white sm:text-xl">Cultura agêntica</span>
+      <!-- Vitrine: agentes trabalhando -->
+      <figure class="feed relative mx-auto w-full max-w-md lg:mr-0">
+        <div class="feed-hub mb-5 flex items-center gap-3">
+          <span class="relative flex h-11 w-11 items-center justify-center rounded-full border border-ciano/40 bg-noite text-ciano">
+            <Glifo tipo="V" class="h-4 w-auto" />
+            <span class="pulso absolute inset-0 rounded-full border border-ciano/60"></span>
+          </span>
+          <div>
+            <p class="font-display text-white">Hoje na sua empresa</p>
+            <p class="text-xs text-lavanda/50">Exemplo de rotina com agentes</p>
           </div>
         </div>
-        {comparacao.map(([a, v], i) => {
-          const ultima = i === comparacao.length - 1;
-          return (
-            <div class:list={['grid grid-cols-2 border-t border-lavanda/10 text-sm sm:text-base', ultima && 'bg-ciano/[0.06]']}>
-              <p class="p-5 text-lavanda/55 sm:p-7">{a}</p>
-              <p class:list={['border-l border-lavanda/10 p-5 sm:p-7', ultima ? 'font-medium text-ciano' : 'text-lavanda']}>{v}</p>
-            </div>
-          );
-        })}
-      </div>
-
-      <p class="mt-8 max-w-2xl text-lavanda/70">
-        No logo da Agentical, o último A está de ponta-cabeça: <span class="text-ciano">∀</span>, o símbolo matemático de "para todo". É a nossa promessa: IA agêntica para todas as empresas, e para todas as pessoas dentro delas.
-        <a href="/manifesto" class="whitespace-nowrap text-ciano underline-offset-4 hover:underline">Leia o manifesto →</a>
-      </p>
+        <ol class="relative space-y-3 border-l border-lavanda/15 pl-6">
+          {feed.map((f) => (
+            <li class="feed-item relative rounded-xl border border-lavanda/10 bg-noite/80 p-4 shadow-xl shadow-black/20 backdrop-blur-md">
+              <span class="absolute top-6 -left-[29px] h-2 w-2 rounded-full bg-ciano ring-4 ring-marinho"></span>
+              <div class="flex items-baseline justify-between gap-4">
+                <span class="font-display text-sm text-ciano">{f.agente}</span>
+                <span class="text-[11px] tabular-nums text-lavanda/40">{f.hora}</span>
+              </div>
+              <p class="mt-1.5 text-sm leading-snug text-lavanda/85">{f.acao}</p>
+            </li>
+          ))}
+        </ol>
+        <figcaption class="sr-only">Ilustração: exemplo de atividades que os agentes da Agentical fazem durante o dia.</figcaption>
+      </figure>
     </div>
   </section>
 
-  <!-- 3. As seis partes da cultura agêntica -->
-  <section class="bg-noite py-24">
-    <div class="container-site">
-      <div class="max-w-3xl">
-        <p class="eyebrow">Produtos</p>
-        <h2 class="mt-4 text-3xl text-white sm:text-5xl">As seis partes da cultura agêntica.</h2>
-        <p class="mt-5 text-lg text-lavanda/75">Cada produto Agentical transforma uma parte da empresa. Juntos, viram uma só cultura.</p>
+  <!-- 2. Paisagem em pixels + Usar IA vs cultura agêntica -->
+  <section class="virada relative" aria-labelledby="virada-titulo">
+    <div class="cena relative isolate h-[62svh] min-h-[420px] overflow-hidden">
+      <Paisagem />
+      <div class="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-marinho to-transparent" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-b from-transparent to-marinho" aria-hidden="true"></div>
+    </div>
+
+    <div class="container-site -mt-6 grid gap-8 pb-16 lg:grid-cols-[1.2fr_1fr] lg:items-end">
+      <h2 id="virada-titulo" class="cena-titulo text-4xl text-white sm:text-6xl">Usar IA não é o mesmo que ter cultura agêntica.</h2>
+      <p class="cena-texto max-w-lg text-lg text-lavanda/80">
+        No logo da Agentical, o último A está de ponta-cabeça: ∀, o símbolo matemático de "para todo". É a nossa promessa: IA agêntica para todas as empresas, e para todas as pessoas dentro delas.
+        <a href="/manifesto" class="text-ciano underline underline-offset-4">Ler o manifesto</a>
+      </p>
+    </div>
+
+    <div class="container-site pb-28">
+      <div class="hidden grid-cols-2 gap-6 px-7 pb-4 text-sm sm:grid">
+        <span class="flex items-center gap-2 text-lavanda/50"><Glifo tipo="A" class="h-3 w-auto" />Usar IA</span>
+        <span class="flex items-center gap-2 text-ciano"><Glifo tipo="V" class="h-3 w-auto" />Cultura agêntica</span>
+      </div>
+      <ul class="comparacao divide-y divide-lavanda/10 border-y border-lavanda/10">
+        {comparacao.map(([a, v]) => (
+          <li class="linha-comp grid gap-2 px-0 py-6 sm:grid-cols-2 sm:gap-6 sm:px-7">
+            <p class="text-lavanda/55"><span class="mr-2 text-xs text-lavanda/40 sm:hidden">Usar IA:</span>{a}</p>
+            <p class="depois text-lg text-white"><span class="mr-2 text-xs text-ciano sm:hidden">Cultura agêntica:</span>{v}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 3. As seis partes (rolagem horizontal no desktop) -->
+  <section class="partes relative bg-noite" aria-labelledby="partes-titulo">
+    <div class="partes-pin overflow-hidden lg:flex lg:min-h-[100svh] lg:flex-col lg:justify-center">
+      <div class="container-site pt-24 lg:pt-20">
+        <h2 id="partes-titulo" class="max-w-2xl text-3xl text-white sm:text-5xl">As seis partes da cultura agêntica.</h2>
+        <p class="mt-5 max-w-xl text-lg text-lavanda/75">Cada produto transforma uma parte da empresa. Juntos, viram uma só cultura.</p>
       </div>
 
-      <div class="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {produtos.map((p) => (
+      <div class="partes-trilho mt-12 flex flex-col gap-4 px-4 pb-24 sm:px-6 lg:w-max lg:flex-row lg:gap-6 lg:px-[max(2rem,calc((100vw-72rem)/2+2rem))] lg:pb-20">
+        {produtos.map((p, i) => (
           <a href={`/produtos/${p.slug}`} class:list={[
-            'group relative flex flex-col rounded-2xl border p-7 transition',
-            p.destaque ? 'border-ciano/50 bg-ciano/[0.07] hover:border-ciano' : 'border-lavanda/10 bg-marinho/60 hover:border-lavanda/40',
+            'parte group relative flex flex-col overflow-hidden rounded-3xl border p-8 pb-24 transition-colors lg:h-[22rem] lg:w-[24rem]',
+            p.destaque ? 'border-ciano/50 bg-ciano/[0.07] hover:border-ciano' : 'border-lavanda/10 bg-marinho/70 hover:border-lavanda/40',
           ]}>
+            <span class="parte-palavra pointer-events-none absolute -bottom-5 left-6 font-display text-[5.5rem] leading-none text-transparent select-none" aria-hidden="true">{p.parte}</span>
             <div class="flex items-center justify-between">
-              <span class="text-xs uppercase tracking-[0.18em] text-lavanda/50">{p.parte}</span>
+              <span class="font-display text-sm text-lavanda/50">{String(i + 1).padStart(2, '0')} de 06</span>
               {p.destaque && <span class="rounded-full bg-ciano px-2.5 py-1 text-[11px] font-medium text-marinho">{p.destaque}</span>}
             </div>
-            <h3 class="mt-6 text-2xl text-white"><span class="text-lavanda/50">Agentical</span> {p.nome}</h3>
-            <p class="mt-3 flex-1 text-sm leading-relaxed text-lavanda/75">{p.chamada}</p>
-            <span class="mt-6 text-sm text-ciano opacity-80 transition group-hover:translate-x-1 group-hover:opacity-100">Conhecer →</span>
+            <h3 class="mt-8 text-3xl text-white">{p.nome}</h3>
+            <p class="relative mt-5 flex-1 leading-relaxed text-lavanda/80">{p.chamada}</p>
+            <span class="relative mt-6 text-sm text-ciano">Conhecer o {p.nome}</span>
           </a>
         ))}
       </div>
@@ -114,13 +151,12 @@ const fmt = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: 'short', y
   </section>
 
   <!-- 4. Cockpit -->
-  <section class="py-24">
+  <section class="cockpit py-28">
     <div class="container-site grid items-center gap-14 lg:grid-cols-2">
       <div>
-        <p class="eyebrow">Agentical Cockpit</p>
-        <h2 class="mt-4 text-4xl text-white sm:text-6xl">Veja, converse, aja.</h2>
+        <h2 class="text-4xl text-white sm:text-6xl">Veja, converse, aja.</h2>
         <p class="mt-6 text-lg leading-relaxed text-lavanda/80">
-          Um só lugar para ver o que acontece na empresa, conversar sobre isso e colocar os agentes para agir. Com login único e ligado aos seus sistemas reais.
+          O Agentical Cockpit é um só lugar para ver o que acontece na empresa, conversar sobre isso e colocar os agentes para agir. Com login único e ligado aos seus sistemas reais.
         </p>
         <ul class="mt-8 space-y-4 text-lavanda/80">
           <li class="flex gap-3"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-ciano"></span>Pergunte em português, como falaria com um gerente.</li>
@@ -130,24 +166,27 @@ const fmt = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: 'short', y
         <a href="/produtos/cockpit" class="btn-secundario mt-10">Conhecer o Cockpit</a>
       </div>
 
-      <!-- Ilustração de conversa (exemplo) -->
-      <figure class="rounded-2xl border border-lavanda/10 bg-noite p-5 shadow-2xl shadow-black/30 sm:p-7">
+      <figure class="chat relative rounded-3xl border border-lavanda/10 bg-noite p-5 shadow-2xl shadow-black/40 sm:p-7">
+        <div class="pointer-events-none absolute -inset-px -z-10 rounded-3xl bg-gradient-to-br from-ciano/30 via-transparent to-pervinca/30 blur-2xl" aria-hidden="true"></div>
         <div class="flex items-center justify-between border-b border-lavanda/10 pb-4">
           <span class="flex items-center gap-1 text-ciano"><Glifo tipo="A" class="h-3.5 w-auto" /><Glifo tipo="V" class="-ml-1 h-3.5 w-auto" /><span class="ml-2 font-display text-sm text-lavanda">Cockpit</span></span>
-          <span class="text-[11px] uppercase tracking-widest text-lavanda/40">exemplo</span>
+          <span class="text-[11px] text-lavanda/40">exemplo</span>
         </div>
         <div class="mt-6 space-y-5 text-sm">
-          <p class="ml-auto max-w-[85%] rounded-2xl rounded-br-sm bg-ciano px-4 py-3 text-marinho">Como foram as vendas de 2019 comparadas com hoje?</p>
-          <div class="max-w-[92%] rounded-2xl rounded-bl-sm border border-lavanda/10 bg-marinho px-4 py-4 text-lavanda/90">
+          <p class="chat-pergunta ml-auto max-w-[85%] rounded-2xl rounded-br-sm bg-ciano px-4 py-3 text-marinho">Como foram as vendas de 2019 comparadas com hoje?</p>
+          <div class="chat-digitando hidden w-16 items-center gap-1 rounded-2xl rounded-bl-sm border border-lavanda/10 bg-marinho px-4 py-3" aria-hidden="true">
+            <span class="h-1.5 w-1.5 rounded-full bg-lavanda/60"></span><span class="h-1.5 w-1.5 rounded-full bg-lavanda/60"></span><span class="h-1.5 w-1.5 rounded-full bg-lavanda/60"></span>
+          </div>
+          <div class="chat-resposta max-w-[92%] rounded-2xl rounded-bl-sm border border-lavanda/10 bg-marinho px-4 py-4 text-lavanda/90">
             <p>Juntei os dados do ERP antigo e do atual na mesma régua. As vendas cresceram no período, com o maior salto depois que o atendimento passou a responder pelo WhatsApp.</p>
             <svg viewBox="0 0 240 70" class="mt-4 h-auto w-full" aria-hidden="true">
               <line x1="0" y1="69" x2="240" y2="69" stroke="#646eb4" stroke-opacity=".4" />
               <line x1="132" y1="0" x2="132" y2="69" stroke="#646eb4" stroke-opacity=".5" stroke-dasharray="2 3" />
-              <polyline fill="none" stroke="#00d1ff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="0,52 24,49 48,54 72,44 96,46 120,40 144,34 168,28 192,24 216,14 240,10" />
+              <polyline class="chat-curva" fill="none" stroke="#00d1ff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="0,52 24,49 48,54 72,44 96,46 120,40 144,34 168,28 192,24 216,14 240,10" />
               <text x="128" y="10" text-anchor="end" fill="#e6e6fa" fill-opacity=".5" font-size="8">troca de ERP</text>
             </svg>
           </div>
-          <div class="flex flex-wrap gap-2">
+          <div class="chat-acoes flex flex-wrap gap-2">
             <span class="rounded-full border border-lavanda/15 px-3 py-1.5 text-xs text-lavanda/70">Gerar relatório</span>
             <span class="rounded-full border border-lavanda/15 px-3 py-1.5 text-xs text-lavanda/70">Comparar por loja</span>
           </div>
@@ -158,32 +197,35 @@ const fmt = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: 'short', y
   </section>
 
   <!-- 5. Como começa -->
-  <section class="border-t border-lavanda/10 py-24">
+  <section class="passos border-t border-lavanda/10 py-28">
     <div class="container-site">
       <div class="max-w-3xl">
-        <p class="eyebrow">Como trabalhamos</p>
-        <h2 class="mt-4 text-3xl text-white sm:text-5xl">Cultura não se instala. Se constrói junto.</h2>
+        <h2 class="text-3xl text-white sm:text-5xl">Cultura não se instala. Se constrói junto.</h2>
         <p class="mt-5 text-lg text-lavanda/75">Tudo começa pelo <a href="/produtos/culture" class="text-ciano underline-offset-4 hover:underline">Agentical Culture</a>. A partir daí, cada passo é sob medida.</p>
       </div>
-      <ol class="mt-14 grid gap-px overflow-hidden rounded-2xl border border-lavanda/10 bg-lavanda/10 sm:grid-cols-2 lg:grid-cols-4">
-        {passos.map((s) => (
-          <li class="bg-marinho p-7">
-            <span class="font-display text-sm text-ciano">{s.n}</span>
-            <h3 class="mt-4 text-xl text-white">{s.t}</h3>
-            <p class="mt-3 text-sm leading-relaxed text-lavanda/70">{s.d}</p>
-          </li>
-        ))}
-      </ol>
+      <div class="relative mt-16">
+        <div class="absolute top-[7px] right-0 left-0 hidden h-px bg-lavanda/15 lg:block" aria-hidden="true">
+          <div class="passos-linha h-full origin-left bg-ciano"></div>
+        </div>
+        <ol class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+          {passos.map((s) => (
+            <li class="passo relative">
+              <span class="relative z-10 block h-[15px] w-[15px] rounded-full border-2 border-ciano bg-marinho"></span>
+              <span class="mt-6 block font-display text-sm text-ciano">{s.n}</span>
+              <h3 class="mt-2 text-xl text-white">{s.t}</h3>
+              <p class="mt-3 text-sm leading-relaxed text-lavanda/70">{s.d}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
     </div>
   </section>
 
   <!-- 6. Para todas as empresas -->
-  <section class="bg-lavanda py-24 text-marinho">
-    <div class="container-site grid gap-12 lg:grid-cols-[1fr_1.3fr]">
-      <div>
-        <Glifo tipo="V" class="h-12 w-auto text-marinho" />
-        <h2 class="mt-6 text-3xl sm:text-5xl">Para todas as empresas. Não só para as grandes.</h2>
-      </div>
+  <section class="todas relative overflow-hidden bg-lavanda py-28 text-marinho">
+    <Glifo tipo="V" class="todas-glifo pointer-events-none absolute -top-10 -right-24 h-[28rem] w-auto text-marinho/[0.06]" />
+    <div class="container-site relative grid gap-12 lg:grid-cols-[1fr_1.3fr]">
+      <h2 class="text-3xl sm:text-5xl">Para todas as empresas. Não só para as grandes.</h2>
       <div class="grid gap-8 sm:grid-cols-2">
         <div><h3 class="text-lg">Sob medida</h3><p class="mt-2 text-sm leading-relaxed text-marinho/75">Feito para os seus processos, sem o custo e a complexidade de projetos pensados para grandes corporações.</p></div>
         <div><h3 class="text-lg">Ligado ao que você já tem</h3><p class="mt-2 text-sm leading-relaxed text-marinho/75">ERP, agenda, WhatsApp e site conectados. Ninguém precisa trocar de sistema para começar.</p></div>
@@ -195,19 +237,16 @@ const fmt = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: 'short', y
 
   <!-- 7. Blog -->
   {posts.length > 0 && (
-    <section class="py-24">
+    <section class="py-28">
       <div class="container-site">
         <div class="flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <p class="eyebrow">Blog</p>
-            <h2 class="mt-4 text-3xl text-white sm:text-4xl">Para todos ∀</h2>
-          </div>
-          <a href="/blog" class="text-sm text-ciano hover:underline">Ver todos os textos →</a>
+          <h2 class="text-3xl text-white sm:text-4xl">Para todos ∀, no blog</h2>
+          <a href="/blog" class="text-sm text-ciano hover:underline">Ver todos os textos</a>
         </div>
         <div class="mt-12 grid gap-4 md:grid-cols-3">
           {posts.map((p) => (
             <a href={`/blog/${p.id}`} class="group rounded-2xl border border-lavanda/10 p-7 transition hover:border-lavanda/40">
-              <p class="text-xs text-lavanda/50">{fmt.format(p.data.data)}{p.data.rascunho && ' · rascunho'}</p>
+              <p class="text-xs text-lavanda/50">{fmt.format(p.data.data)}{p.data.rascunho && ' (rascunho)'}</p>
               <h3 class="mt-4 text-xl text-white group-hover:text-ciano">{p.data.titulo}</h3>
               <p class="mt-3 text-sm leading-relaxed text-lavanda/70">{p.data.descricao}</p>
             </a>
@@ -219,3 +258,104 @@ const fmt = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: 'short', y
 
   <CTAFinal />
 </Base>
+
+<style>
+  .hero-brilho {
+    background:
+      radial-gradient(60rem 30rem at 85% 35%, rgb(0 209 255 / 0.10), transparent 60%),
+      radial-gradient(40rem 25rem at 10% 90%, rgb(100 110 180 / 0.18), transparent 60%);
+  }
+  .pulso { animation: pulso 2.4s ease-out infinite; }
+  @keyframes pulso {
+    from { transform: scale(1); opacity: 0.8; }
+    to { transform: scale(1.7); opacity: 0; }
+  }
+  .parte-palavra { -webkit-text-stroke: 1px rgb(230 230 250 / 0.14); }
+  .parte:hover .parte-palavra { -webkit-text-stroke-color: rgb(0 209 255 / 0.4); }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+  const mm = gsap.matchMedia();
+
+  // Só anima quem não pediu para reduzir movimento. Sem JS ou com movimento
+  // reduzido, todo o conteúdo já aparece no estado final.
+  mm.add('(prefers-reduced-motion: no-preference)', () => {
+    // Hero: uma sequência de entrada, depois o feed "ao vivo"
+    const entrada = gsap.timeline({ defaults: { ease: 'power3.out' } });
+    entrada
+      .from('.hero-titulo .linha', { yPercent: 110, opacity: 0, duration: 1, stagger: 0.09 })
+      .from('.hero-texto, .hero-acoes', { y: 20, opacity: 0, duration: 0.8, stagger: 0.1 }, '-=0.5')
+      .from('.feed-hub', { opacity: 0, x: 20, duration: 0.6 }, '-=0.6')
+      .from('.feed-item', { opacity: 0, x: 30, scale: 0.96, duration: 0.6, stagger: 0.45, ease: 'back.out(1.6)' }, '-=0.2');
+
+    // Feed flutuando de leve, em ritmos diferentes
+    gsap.utils.toArray<HTMLElement>('.feed-item').forEach((el, i) => {
+      gsap.to(el, { y: i % 2 ? 4 : -4, duration: 3 + i * 0.4, repeat: -1, yoyo: true, ease: 'sine.inOut', delay: 2.5 });
+    });
+
+    // Cockpit: a conversa acontece quando aparece na tela
+    gsap.set('.chat-digitando', { display: 'flex' });
+    const curva = document.querySelector<SVGPolylineElement>('.chat-curva');
+    const comp = curva ? curva.getTotalLength() : 0;
+    const conversa = gsap.timeline({ scrollTrigger: { trigger: '.chat', start: 'top 70%', once: true } });
+    conversa
+      .from('.chat-pergunta', { opacity: 0, y: 16, duration: 0.5 })
+      .from('.chat-digitando', { opacity: 0, duration: 0.3 })
+      .to('.chat-digitando span', { y: -3, duration: 0.3, stagger: { each: 0.12, repeat: 3, yoyo: true } })
+      .to('.chat-digitando', { opacity: 0, height: 0, padding: 0, margin: 0, duration: 0.2 })
+      .from('.chat-resposta', { opacity: 0, y: 16, duration: 0.5 })
+      .fromTo('.chat-curva', { strokeDasharray: comp, strokeDashoffset: comp }, { strokeDashoffset: 0, duration: 1.2, ease: 'power2.inOut' })
+      .from('.chat-acoes span', { opacity: 0, y: 8, stagger: 0.1, duration: 0.3 }, '-=0.4');
+
+    // Passos: a linha avança com a rolagem
+    gsap.from('.passos-linha', {
+      scaleX: 0, ease: 'none',
+      scrollTrigger: { trigger: '.passos', start: 'top 70%', end: 'bottom 70%', scrub: true },
+    });
+    gsap.from('.passo', {
+      opacity: 0, y: 24, stagger: 0.15, duration: 0.6, ease: 'power2.out',
+      scrollTrigger: { trigger: '.passos ol', start: 'top 80%', once: true },
+    });
+
+    // Comparação: cada linha acende quando passa pelo meio da tela
+    gsap.utils.toArray<HTMLElement>('.linha-comp').forEach((l) => {
+      gsap.fromTo(l.querySelector('.depois'), { opacity: 0.2, x: -12 }, {
+        opacity: 1, x: 0, ease: 'none',
+        scrollTrigger: { trigger: l, start: 'top 85%', end: 'top 55%', scrub: true },
+      });
+    });
+
+    // Título da paisagem entra uma vez
+    gsap.from('.cena-titulo, .cena-texto', {
+      opacity: 0, y: 24, duration: 0.9, stagger: 0.15, ease: 'power3.out',
+      scrollTrigger: { trigger: '.cena-titulo', start: 'top 85%', once: true },
+    });
+  });
+
+  // Telas largas: trilho horizontal dos produtos, fixado na rolagem
+  mm.add('(prefers-reduced-motion: no-preference) and (min-width: 1024px)', () => {
+    // Seis partes: trilho horizontal
+    const trilho = document.querySelector<HTMLElement>('.partes-trilho');
+    if (trilho) {
+      const distancia = () => trilho.scrollWidth - window.innerWidth;
+      gsap.to(trilho, {
+        x: () => -distancia(), ease: 'none',
+        scrollTrigger: {
+          trigger: '.partes', start: 'top top', end: () => '+=' + distancia(),
+          pin: '.partes-pin', scrub: 0.8, invalidateOnRefresh: true,
+        },
+      });
+    }
+  });
+
+  // Telas estreitas: os produtos aparecem com a rolagem, sem fixar
+  mm.add('(prefers-reduced-motion: no-preference) and (max-width: 1023px)', () => {
+    gsap.utils.toArray<HTMLElement>('.parte').forEach((el) => {
+      gsap.from(el, { opacity: 0, y: 30, duration: 0.6, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
+    });
+  });
+</script>

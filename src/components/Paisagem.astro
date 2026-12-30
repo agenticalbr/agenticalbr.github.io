@@ -1,0 +1,15 @@
+---
+/**
+ * Paisagem em partículas gerada por código. A lógica das cenas fica em
+ * src/scripts/paisagem.ts; aqui só escolhemos qual cena desenhar.
+ */
+import type { NomeCena } from '../scripts/paisagem';
+interface Props { cena?: NomeCena; destaque?: number; class?: string }
+const { cena = 'lago', destaque = -1, class: cls = '' } = Astro.props;
+---
+<canvas data-paisagem data-cena={cena} data-destaque={destaque} class:list={['pointer-events-none absolute inset-0 h-full w-full', cls]} aria-hidden="true"></canvas>
+
+<script>
+  import { iniciarPaisagem } from '../scripts/paisagem';
+  document.querySelectorAll<HTMLCanvasElement>('canvas[data-paisagem]').forEach(iniciarPaisagem);
+</script>

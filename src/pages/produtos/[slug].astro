@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import ParticleField from '../../components/ParticleField.astro';
+import Paisagem from '../../components/Paisagem.astro';
 import CTAFinal from '../../components/CTAFinal.astro';
 import { AGENDA_URL } from '../../consts';
 import { produtos, type Produto } from '../../data/produtos';
@@ -10,19 +10,23 @@ export function getStaticPaths() {
 }
 const { p } = Astro.props as { p: Produto };
 const outros = produtos.filter((o) => o.slug !== p.slug);
+const indice = produtos.findIndex((o) => o.slug === p.slug);
 ---
 <Base titulo={`Agentical ${p.nome}`} descricao={p.resumo}>
-  <section class="relative isolate overflow-hidden">
-    <ParticleField class="opacity-60" />
-    <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent to-marinho"></div>
-    <div class="container-site relative pt-36 pb-20 sm:pt-44">
-      <a href="/produtos" class="text-sm text-lavanda/60 hover:text-ciano">← Produtos</a>
-      <p class="eyebrow mt-8">Agentical {p.nome} · {p.parte}</p>
-      <h1 class="mt-5 max-w-4xl text-4xl leading-[1.08] text-white sm:text-6xl">{p.chamada}</h1>
-      <p class="mt-7 max-w-2xl text-lg leading-relaxed text-lavanda/85">{p.resumo}</p>
-      <a href={AGENDA_URL} class="btn-primario mt-10">Agendar conversa</a>
-    </div>
+  <section class="container-site pt-36 pb-12 sm:pt-44">
+    <a href="/produtos" class="text-sm text-lavanda/60 hover:text-ciano">← Produtos</a>
+    <p class="mt-8 text-sm text-ciano">Agentical {p.nome}, a parte {p.parte === 'pessoas' ? 'das' : p.parte === 'comando' ? 'do' : 'da'} {p.parte}</p>
+    <h1 class="mt-4 max-w-4xl text-4xl leading-[1.08] text-white sm:text-6xl">{p.chamada}</h1>
+    <p class="mt-7 max-w-2xl text-lg leading-relaxed text-lavanda/85">{p.resumo}</p>
+    <a href={AGENDA_URL} class="btn-primario mt-10">Agendar conversa</a>
   </section>
+
+  <!-- Vila: a casa deste produto fica acesa em ciano -->
+  <div class="relative isolate h-[40svh] min-h-[280px] overflow-hidden">
+    <Paisagem cena="vila" destaque={indice} />
+    <div class="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-marinho to-transparent" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-b from-transparent to-marinho" aria-hidden="true"></div>
+  </div>
 
   <section class="py-20">
     <div class="container-site grid gap-14 lg:grid-cols-[1fr_1.6fr]">
